@@ -1,0 +1,1 @@
+let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{process.stdout.write(s.split("\n").map(l=>{let a=[...l];for(let i=0;i+1<a.length;i+=2)[a[i],a[i+1]]=[a[i+1],a[i]];return a.join("")}).join("\n"))});
