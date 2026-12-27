@@ -1,1 +1,12 @@
-let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{process.stdout.write(s.split("\n").map(l=>{let a=[...l];for(let i=0;i+1<a.length;i+=2)[a[i],a[i+1]]=[a[i+1],a[i]];return a.join("")}).join("\n"))});
+let inputText = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk: string) => {
+  inputText += chunk;
+});
+process.stdin.on("end", () => {
+  const lines = inputText.split("\n");
+  const swapped = lines.map((line) =>
+    line.replace(/(.)(.)/g, "$2$1")
+  );
+  process.stdout.write(swapped.join("\n"));
+});
